@@ -289,9 +289,11 @@ public class Main {
                 }
             } else if (c == '\\') {
                 if (i + 1 < input.length()) {
-                    i++;
-                    current.append(input.charAt(i));
-                }
+        i++;
+        current.append(input.charAt(i));
+    } else {
+        current.append('\\');
+    }
             } else if (c == '\'') {
                 inSingleQuotes = true;
             } else if (c == '"') {
