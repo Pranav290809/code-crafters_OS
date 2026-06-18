@@ -301,11 +301,26 @@ public class Main {
             } else if (c == '"') {
                 inDoubleQuotes = true;
             } else if (Character.isWhitespace(c)) {
-                if (current.length() > 0) {
-                    args.add(current.toString());
-                    current = new StringBuilder();
-                }
-            } else {
+    int j = i;
+    while (j < input.length() && Character.isWhitespace(input.charAt(j))) {
+        j++;
+    }
+
+    int spaces = j - i;
+
+    if (spaces == 1) {
+        if (current.length() > 0) {
+            args.add(current.toString());
+            current = new StringBuilder();
+        }
+    } else {
+        for (int k = 0; k < spaces; k++) {
+            current.append(' ');
+        }
+    }
+
+    i = j - 1;
+} else {
                 current.append(c);
             }
         }
