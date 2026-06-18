@@ -86,6 +86,8 @@ public class Main {
                 break;
             }
             List<String> parts = parseInput(input);
+            System.out.println("RAW INPUT = [" + input + "]");
+            System.out.println("PARSED = " + parts);
             if (parts.isEmpty()) {
                 continue;
             }
